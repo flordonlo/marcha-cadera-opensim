@@ -1,0 +1,19 @@
+P2 · Ampliación a apoyo simple
+Versión final de los datos de P2 según el criterio de apoyo simple definido por el equipo.
+
+Momentos_apoyo_simple.csv reúne ambas series. Filtrar analisis=principal para la comparación descriptiva de 10 pacientes, 54 apoyos y ambos lados por paciente. Para evaluar el ajuste, filtrar analisis=sensibilidad: 6 apoyos de LLJ_092 y LLJ_093 con exactamente los mismos tiempos y 101 puntos tanto antes como después del RRA. No juntar las dos series previas al RRA como si fueran apoyos adicionales. Los mismos datos están en dos archivos separados para facilitar el uso.
+
+Intervalos_verificados.csv registra los límites y la masa de la planilla. El tramo se definió entre despegue y siguiente contacto del pie opuesto, con 30 ms de margen en cada extremo. En las muestras del intervalo se verificó fuerza vertical ≥20 N en el pie analizado y <20 N en el opuesto, junto con cobertura temporal de la dinámica inversa. El 0 y el 100 % del CSV representan los límites del intervalo recortado. Se interpolaron 101 puntos linealmente sin extrapolar.
+
+Residuos_por_apoyo.csv incluye el pico y la media de la resultante y los valores absolutos por componente para cada apoyo y condición. Se calcularon con las muestras originales de ID dentro del intervalo. Fx es anteroposterior, Fy vertical y Fz mediolateral. La resultante y el máximo por componente son métricas distintas.
+
+Los momentos en N·m/kg son momentos articulares netos generalizados de dinámica inversa. Se conservaron los signos de las coordenadas del modelo. Un valor positivo actúa en el sentido positivo de la coordenada exportada (hip_flexion, hip_adduction, hip_rotation, knee_angle, ankle_angle). No se invirtieron signos. Para evitar confundir el momento neto con una convención externa, indicar en las figuras la coordenada de OpenSim. Promediar primero los apoyos dentro de cada paciente y lado.
+
+Picos_sensibilidad_RRA.csv contiene picos absolutos antes y después y diferencias absolutas por apoyo. Para los gráficos y los picos de la comparación entre lados de 10 pacientes, usar la serie principal y promediar primero las curvas por paciente y lado.
+
+
+Convención verificada en los modelos escalados de los ensayos incluidos. Son momentos netos internos generalizados de dinámica inversa, en el sentido de la coordenada del modelo. En cadera, el signo positivo representa un momento flexor en hip_flexion y aductor en hip_adduction, en ambos lados. El modelo invierte el eje físico de la aducción izquierda mediante su función de transformación. No se invirtieron signos en los CSV.
+
+Los límites exportados tienen precisión de microsegundos. Los residuos y las curvas se calcularon usando esos mismos límites. Quedaron fuera tres de los 57 apoyos candidatos porque los eventos contralaterales no permitieron delimitar el intervalo con un único despegue y siguiente contacto válidos. Se conservaron diez pacientes con ambos lados.
+
+Momentos_10_pacientes.png muestra las curvas descriptivas. Las líneas finas son promedios por paciente y lado. La línea gruesa promedia a los diez pacientes con igual peso. Residuos_RRA_mismos_tramos.png compara los seis tramos con ambas condiciones. Los picos y medias de la fuerza residual resultante bajaron en los seis tramos pareados tras el RRA. Esta observación corresponde a esos dos pacientes y no evalúa el efecto del RRA en los otros ocho.
